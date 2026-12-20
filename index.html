@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1e"><link rel="icon" href="./logo.svg">
+<meta name="description" content="把你的车开进北京冷泉。上传照片，或挑一辆美系性能车，360° 自由取景，保存霓虹夜景照片。照片在本机处理。">
+<meta property="og:title" content="冷泉影棚 · 今晚开哪辆？">
+<meta property="og:description" content="20 款美系性能车，支持上传自己的车、换车牌、拍夜景。">
+<meta property="og:image" content="https://scott987-cmd.github.io/cold-spring-studio/garage/demon-shot0.webp">
+<title>冷泉影棚 · Cold Spring Studio</title>
+  <script type="module" crossorigin src="./assets/index-DL0QPzHa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-kNwtYtPP.css">
+</head><body>
+<main id="stage"><div id="frame"><canvas id="view" aria-label="冷泉加油站三维取景器"></canvas><div id="lines" hidden></div></div></main>
+<div id="loading"><img src="./logo.svg" alt=""><span>正在布置冷泉影棚…</span></div>
+<header>
+  <div id="brand"><img src="./logo.svg" alt=""><div>冷泉影棚<small>COLD SPRING STUDIO</small></div></div>
+  <div class="row">
+    <button id="help" title="操作指南" aria-label="操作指南"><i data-lucide="circle-help"></i></button>
+    <button id="full" title="全屏" aria-label="全屏"><i data-lucide="maximize"></i></button>
+    <div id="formats"><button id="ratio" class="glass"><i data-lucide="proportions"></i><span>原比例</span><i data-lucide="chevron-down"></i></button>
+    <div id="ratios" class="glass" hidden></div></div>
+    <button id="shoot" class="primary"><i data-lucide="camera"></i>拍摄照片</button>
+  </div>
+</header>
+<aside>
+  <nav class="glass">
+    <button id="garage" title="美系高性能车库"><i data-lucide="car-front"></i>车库</button>
+    <button id="upload" title="上传自己的车或人物"><i data-lucide="image-plus"></i>上传</button>
+    <button id="plate" title="编辑车牌号"><i data-lucide="rectangle-horizontal"></i>车牌</button>
+    <div class="sep"></div>
+    <button data-panel="subject"><i data-lucide="box"></i>主体</button>
+    <button data-panel="lens"><i data-lucide="focus"></i>镜头</button>
+    <button data-panel="light"><i data-lucide="sun"></i>光影</button>
+  </nav>
+  <div id="tools" class="glass" hidden><div class="between"><h2></h2><button id="close" aria-label="关闭面板"><i data-lucide="x"></i></button></div><div id="fields"></div></div>
+</aside>
+<input type="file" id="extra" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+<footer>
+  <div class="row"><button class="glass" id="orbit"><i data-lucide="play"></i><span>自动环绕</span></button></div>
+  <div id="shots"></div>
+  <div class="row"><button class="glass" aria-label="构图网格" title="构图网格 G" id="grid"><i data-lucide="grid-3x3"></i></button><button class="glass" id="reset" aria-label="复位机位" title="复位机位 R"><i data-lucide="rotate-ccw"></i></button></div>
+</footer>
+<div id="turnMode" class="glass" hidden>
+  <button id="turnCar" aria-pressed="true">转车</button><button id="turnCamera" aria-pressed="false">转镜头</button>
+</div>
+<div id="gesture" class="glass"><i data-lucide="move-horizontal"></i><span>拖动画面换角度</span></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="collection" class="glass">
+  <div class="between"><div><strong>美系性能车库</strong><span>20 款</span></div><button data-close aria-label="关闭车库"><i data-lucide="x"></i></button></div>
+  <div id="classes"></div>
+  <div id="fleet"></div>
+  <div class="between garageNote"><span id="garageNotice" role="status">选择车模进入影棚</span><a href="./credits.txt" target="_blank" rel="noopener">模型署名 · CC BY 4.0</a></div>
+</dialog>
+<dialog id="editor" class="glass">
+  <div class="between"><h2>导入主体</h2><button data-close aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <div id="checkers"><canvas id="preview"></canvas></div>
+  <div class="row compact"><button id="automatic">自动抠图</button><button id="original">原图</button><button data-brush="erase">擦除</button><button data-brush="restore">恢复</button><input id="brushSize" type="range" aria-label="画笔大小" min="3" max="95" value="26"><button title="撤销" id="undo"><i data-lucide="undo-2"></i></button></div>
+  <p id="editorInfo"></p><small>照片仅在本机处理。分享成片前请检查车牌和人脸。</small>
+  <div id="modelOptions" hidden>
+    <div class="row">
+      <select id="method" aria-label="车辆展示方式"><option value="model">生成 3D 车模</option><option value="photo">原始照片</option></select>
+      <select id="bodyType" aria-label="车型"><option value="sedan">轿车</option><option value="suv">SUV</option><option value="sport">跑车</option></select>
+      <select id="direction" aria-label="照片拍摄方向">
+        <option value="0">正面</option><option value="45">右前斜拍 · 车头向右</option>
+        <option value="90">正侧面 · 车头向右</option><option value="135">右后斜拍 · 车头向右</option>
+        <option value="180">正后方</option><option value="-135">左后斜拍 · 车头向左</option>
+        <option value="-90">正侧面 · 车头向左</option><option value="-45">左前斜拍 · 车头向左</option>
+      </select>
+    </div>
+    <small id="fitNote">请核对车型和拍摄方向。根据照片轮廓和车色估算车身，未拍到的部分按车型补全。建议用完整的正侧面照。</small>
+  </div>
+  <label id="angleChoice" hidden>相对首张照片 <select id="photoAngle"></select></label>
+  <div class="between"><select id="kind" aria-label="主体类型"><option value="person">人物</option><option value="car">车辆</option></select><button id="apply" class="primary">放入场景</button></div>
+</dialog>
+<dialog id="plates" class="glass">
+  <div class="between"><h2>编辑车牌</h2><button data-close aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <div class="row plateForm">
+    <input id="number" type="text" maxlength="12" placeholder="输入车牌号，如京A12345" aria-label="车牌号" autocomplete="off" spellcheck="false">
+    <select id="plateStyle" aria-label="车牌颜色"><option value="blue">蓝牌</option><option value="green">新能源</option><option value="yellow">黄牌</option><option value="black">黑牌</option></select>
+  </div>
+  <div id="plateStage"><canvas id="platePreview"></canvas></div>
+  <p id="plateTip"></p>
+  <div class="between"><button id="removePlate">移除车牌</button><button id="setPlate" class="primary">应用车牌</button></div>
+</dialog>
+<dialog id="guide" class="glass">
+  <div class="between"><h2>取景指南</h2><button data-close aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <p><b>转动相机</b>生成车模后，左右拖动画面默认原地转车，点「转镜头」可环绕拍摄。上下拖动改变机位，滚轮或双指缩放。按住 Shift 拖动或用鼠标右键拖动可平移。镜头面板可调高度和俯仰。</p>
+  <p><b>车库</b>选一辆美系性能车，左右拖动原地转车。「主体」里可切回跑车或 Model Y。部分车辆保留原有涂装。</p>
+  <p><b>摆放主体</b>直接拖入图片或点击上传。选择「车辆」后核对车型与车头方向，生成可连续绕拍的近似 3D 车模。在「主体」里可以补充角度、调整车高和贴图强度、导出 GLB。选择「原始照片」则保留平面抠图。</p>
+  <p><b>更换车牌</b>上传时选择车辆，放入场景后点「车牌」。3D 模式自动安装前后车牌。照片模式可拖动四角定位。</p>
+  <p><b>拍摄照片</b>先选画幅，再按快门或空格键保存无界面的 PNG。按 G 切换网格，R 复位机位，数字 1 至 5 切换视角。</p>
+  <small>照片在本机处理。场景根据参考图近似搭建。<a href="./credits.txt" target="_blank" rel="noopener">素材署名</a></small>
+</dialog></body></html>
