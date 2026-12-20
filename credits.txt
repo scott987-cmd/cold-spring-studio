@@ -446,3 +446,8 @@ https://sketchfab.com/3d-models/camaro-ls-dctm-e9c677d1c6a3454ebb4746a160129386
 c8r / Chevy Corvette C8 R
 srush651 (https://sketchfab.com/srush651)
 https://sketchfab.com/3d-models/chevy-corvette-c8-r-0c9e2109924544fea10eacc27f6eb563
+
+Photographic lighting and surface textures from Poly Haven (CC0 1.0).
+Preller Drive by Greg Zaal — https://polyhaven.com/a/preller_drive
+Worn Concrete Floor by Dimitrios Savva — https://polyhaven.com/a/worn_concrete_floor
+https://creativecommons.org/publicdomain/zero/1.0/
